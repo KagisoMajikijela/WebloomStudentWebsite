@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | VB.NET Tutorials</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&family=Major+Mono+Display&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body onload="checkAuth()">
+  <header>
+    <div class="logo">
+      <i class="fas fa-code"></i>
+      <h1>VB.NET Tutorials</h1>
+    </div>
+    
+    <nav class="navbar">
+      <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="#"><i class="fas fa-home"></i> Home</a></li>
+        <li><a href="#fl"><i class="fas fa-book"></i> Lessons</a></li>
+        <li><a href="#" onclick="logoutUser()"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div id="user-info">
+    <i class="fas fa-user-circle"></i>
+    <span id="username-display"></span>
+  </div>
+
+  <main class="container">
+    <section>
+      <h2>Welcome to the VB.NET Learning Platform</h2>
+      <p>Watch your lessons below:</p>
+      
+      <div class="lesson-container">
+        <div class="video-wrapper">
+          <video id="fl" src="y2mate.com - Chris Brown  Back To Sleep Official Video_720pFH.mp4" controls controlsList="nodownload" oncontextmenu="return false;"></video>
+        </div>
+        <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Odio nam tempore tempora rerum commodi laudantium officiis suscipit sunt repellat numquam. Minima unde quod tempora dolores optio temporibus eum adipisci quasi?</p>
+      </div>
+      
+      <div class="lesson-container">
+        <div class="video-wrapper">
+          <video src="y2mate.com - Chris Brown  Back To Sleep Official Video_720pFH.mp4" controls controlsList="nodownload" oncontextmenu="return false;"></video>
+        </div>
+        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Omnis, deleniti quia commodi accusantium vero modi veritatis velit autem ipsa temporibus ad laborum rerum illo possimus culpa ut cum minima? Amet.</p>
+      </div>
+      
+      <!-- Repeat for other lessons -->
+      
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>Our Office:</h4>
+        <div class="map-container">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d895.2311219060482!2d28.289281259007243!3d-26.16658862278877!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1e95161869a76231%3A0xb7e71cf4ba651bd0!2s23%20Reitz%20Rd%2C%20Farrarmere%2C%20Benoni%2C%201501!5e0!3m2!1sen!2sza!4v1747935283165!5m2!1sen!2sza" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+      <div class="footer-section">
+        <h4>Contact Us:</h4>
+        <p><i class="fas fa-envelope"></i> email@example.com</p>
+        <p><i class="fas fa-phone"></i> +123 456 7890</p>
+      </div>
+    </div>
+    <div class="copyright">
+      <h6>Student Devs @2025. All Rights Reserved</h6>
+    </div>
+  </footer>
+
+  <script>
+    const userDiv = document.getElementById("username-display");
+    const loggedInUser = localStorage.getItem("loggedInUser");
+  
+    if (loggedInUser) {
+      userDiv.textContent = loggedInUser;
+    } else {
+      // Just in case someone tries to go straight to dashboard.html
+      window.location.href = "index.html";
+    }
+
+    // Hamburger menu functionality
+    const hamburger = document.getElementById("hamburger");
+    const navMenu = document.getElementById("nav-menu");
+
+    hamburger.addEventListener("click", () => {
+      hamburger.classList.toggle("active");
+      navMenu.classList.toggle("active");
+    });
+
+    // Close menu when clicking on a link
+    document.querySelectorAll(".nav-menu a").forEach(link => {
+      link.addEventListener("click", () => {
+        hamburger.classList.remove("active");
+        navMenu.classList.remove("active");
+      });
+    });
+  </script>
+  
+  <script src="users.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
